@@ -16,8 +16,10 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python run.py --auto
+      - name: Probar panel web
+        run: pytest -q tests/test_dashboard.py
       - name: Escaneo de seguridad (Bandit)
-        run: bandit -r agentes orquestador.py run.py -ll
+        run: bandit -r agentes orquestador.py run.py dashboard.py -ll
       - name: Construir imagen Docker de la tienda
         run: docker build -t tienda salida/tienda
       - name: Escaneo de imagen (Trivy)
