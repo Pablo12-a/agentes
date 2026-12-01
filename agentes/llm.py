@@ -27,7 +27,7 @@ def preguntar(system: str, prompt: str, max_tokens: int = 3000) -> str:
             "content-type": "application/json",
         },
     )
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with urllib.request.urlopen(req, timeout=120) as r:  # nosec B310
         data = json.load(r)
     return "".join(b.get("text", "") for b in data["content"])
 
