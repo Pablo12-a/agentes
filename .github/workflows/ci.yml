@@ -1,0 +1,32 @@
+name: Pipeline DevSecOps multiagente
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  agentes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Ejecutar sistema multiagente
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python run.py --auto
+      - name: Escaneo de seguridad (Bandit)
+        run: bandit -r agentes orquestador.py run.py -ll
+      - name: Construir imagen Docker de la tienda
+        run: docker build -t tienda salida/tienda
+      - name: Escaneo de imagen (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: tienda
+          severity: CRITICAL
+          exit-code: "0"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultados
+          path: salida/
