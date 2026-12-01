@@ -21,7 +21,7 @@ jobs:
       - name: Construir imagen Docker de la tienda
         run: docker build -t tienda salida/tienda
       - name: Escaneo de imagen (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.28.0
         with:
           image-ref: tienda
           severity: CRITICAL
