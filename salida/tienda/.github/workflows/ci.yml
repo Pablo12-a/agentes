@@ -1,0 +1,14 @@
+name: CI-tienda
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install flask pytest pytest-cov bandit
+      - run: pytest --cov=app
+      - run: bandit -r app.py
+      - run: docker build -t tienda .
